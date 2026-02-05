@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALOUR | Excelencia Atemporal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        'lux-black': '#121212',
+                        'lux-charcoal': '#1c1c1c',
+                        'lux-gold': '#d4af37',
+                        'lux-gold-light': '#f3e5ab',
+                        'lux-cream': '#f5f5f0',
+                        'lux-gray': '#888888',
+                    },
+                    letterSpacing: {
+                        'widest-xl': '0.25em',
+                    },
+                    backgroundImage: {
+                        'gradient-gold': 'linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #121212;
+            color: #f5f5f0;
+        }
+
+        /* Utilidad para texto dorado */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Línea divisoria elegante */
+        .divider-gold {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+            width: 100%;
+            margin: 2rem 0;
+            opacity: 0.5;
+        }
+
+        /* Animación de aparición suave */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Botón Lujo */
+        .btn-lux {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 1rem 3rem;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-lux:hover {
+            background-color: #d4af37;
+            color: #121212;
+        }
+        
+        /* Imagen con filtro elegante */
+        .img-lux {
+            filter: grayscale(100%) contrast(110%);
+            transition: all 0.7s ease;
+        }
+        .img-lux:hover {
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-500 py-6 bg-lux-black/0">
+        <div class="container mx-auto px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-serif text-white tracking-widest-xl uppercase hover:text-lux-gold transition duration-500">
+                Valour
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-12">
+                <a href="#inicio" class="text-xs uppercase tracking-widest text-gray-300 hover:text-lux-gold transition duration-300">Inicio</a>
+                <a href="#legado" class="text-xs uppercase tracking-widest text-gray-300 hover:text-lux-gold transition duration-300">Legado</a>
+                <a href="#servicios" class="text-xs uppercase tracking-widest text-gray-300 hover:text-lux-gold transition duration-300">Expertise</a>
+                <a href="#contacto" class="text-xs uppercase tracking-widest text-gray-300 hover:text-lux-gold transition duration-300">Privado</a>
+            </nav>
+
+            <!-- Mobile Menu Icon -->
+            <button class="md:hidden text-white text-xl" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-lux-black z-40 hidden flex flex-col items-center justify-center space-y-8 opacity-0 transition-opacity duration-500">
+            <button class="absolute top-8 right-8 text-white text-2xl" onclick="toggleMenu()"><i class="fa-solid fa-xmark"></i></button>
+            <a href="#inicio" onclick="toggleMenu()" class="text-xl font-serif text-lux-gold italic">Inicio</a>
+            <a href="#legado" onclick="toggleMenu()" class="text-xl font-serif text-white hover:text-lux-gold transition">Legado</a>
+            <a href="#servicios" onclick="toggleMenu()" class="text-xl font-serif text-white hover:text-lux-gold transition">Expertise</a>
+            <a href="#contacto" onclick="toggleMenu()" class="text-xl font-serif text-white hover:text-lux-gold transition">Contacto Privado</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=2000&q=80" alt="Luxury Architecture" class="w-full h-full object-cover opacity-40 scale-105 animate-[pulse_10s_ease-in-out_infinite]">
+                <div class="absolute inset-0 bg-gradient-to-b from-lux-black/80 via-transparent to-lux-black"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10 text-center px-6 fade-up">
+                <p class="text-lux-gold text-xs uppercase tracking-[0.3em] mb-6">Desde 1985</p>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-8 leading-tight">
+                    El Arte de la <br>
+                    <span class="italic text-gray-400">Excelencia.</span>
+                </h1>
+                <div class="divider-gold max-w-xs mx-auto"></div>
+                <p class="font-sans text-gray-400 text-sm tracking-wide max-w-lg mx-auto mb-12 leading-relaxed">
+                    Consultoría estratégica para quienes exigen perfección. Transformamos visiones en legados duraderos.
+                </p>
+                <a href="#legado" class="btn-lux">Descubrir</a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+                <span class="text-[10px] uppercase tracking-widest text-gray-500">Scroll</span>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-lux-gold to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: LEGADO (Texto + Imagen) -->
+        <section id="legado" class="py-32 bg-lux-black relative">
+            <div class="container mx-auto px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-20">
+                    
+                    <!-- Imagen -->
+                    <div class="lg:w-1/2 relative fade-up">
+                        <div class="absolute -top-4 -left-4 w-full h-full border border-lux-gold/30 z-0"></div>
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80" alt="Elegant Man" class="relative z-10 w-full h-auto img-lux">
+                    </div>
+
+                    <!-- Texto -->
+                    <div class="lg:w-1/2 fade-up delay-100">
+                        <h2 class="font-serif text-4xl md:text-5xl text-white mb-8 leading-tight">
+                            Redefiniendo el estándar <br>
+                            <span class="text-lux-gold italic">global.</span>
+                        </h2>
+                        <p class="text-gray-400 font-light leading-loose mb-6">
+                            En Valour, no seguimos tendencias; establecemos precedentes. Nuestra firma se ha convertido en sinónimo de discreción, precisión y resultados excepcionales para una clientela selecta.
+                        </p>
+                        <p class="text-gray-400 font-light leading-loose mb-10">
+                            Combinamos la tradición del servicio de guante blanco con análisis de datos de vanguardia para ofrecer soluciones que trascienden lo convencional.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-12 border-t border-white/10 pt-8">
+                            <div>
+                                <h4 class="font-serif text-3xl text-white mb-1">500M+</h4>
+                                <p class="text-[10px] uppercase tracking-widest text-lux-gold">Activos Gestionados</p>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-3xl text-white mb-1">35</h4>
+                                <p class="text-[10px] uppercase tracking-widest text-lux-gold">Ciudades Globales</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: EXPERTISE (Servicios Minimalistas) -->
+        <section id="servicios" class="py-32 bg-lux-charcoal">
+            <div class="container mx-auto px-8">
+                <div class="text-center mb-20 fade-up">
+                    <span class="text-lux-gold text-xs uppercase tracking-[0.3em]">Nuestras Divisiones</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mt-4">Expertise</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <!-- Service 1 -->
+                    <div class="group text-center fade-up delay-100 cursor-pointer">
+                        <div class="w-16 h-16 mx-auto border border-white/20 rounded-full flex items-center justify-center mb-8 group-hover:border-lux-gold transition duration-500">
+                            <i class="fa-solid fa-scale-balanced text-xl text-gray-400 group-hover:text-lux-gold transition"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-4 italic group-hover:text-lux-gold transition">Consultoría Legal</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
+                            Asesoramiento jurídico complejo para fusiones, adquisiciones y protección de patrimonio.
+                        </p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="group text-center fade-up delay-200 cursor-pointer">
+                        <div class="w-16 h-16 mx-auto border border-white/20 rounded-full flex items-center justify-center mb-8 group-hover:border-lux-gold transition duration-500">
+                            <i class="fa-solid fa-chart-line text-xl text-gray-400 group-hover:text-lux-gold transition"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-4 italic group-hover:text-lux-gold transition">Gestión de Capital</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
+                            Estrategias de inversión a medida enfocadas en la preservación y el crecimiento generacional.
+                        </p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="group text-center fade-up delay-300 cursor-pointer">
+                        <div class="w-16 h-16 mx-auto border border-white/20 rounded-full flex items-center justify-center mb-8 group-hover:border-lux-gold transition duration-500">
+                            <i class="fa-solid fa-gem text-xl text-gray-400 group-hover:text-lux-gold transition"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-4 italic group-hover:text-lux-gold transition">Lifestyle</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
+                            Acceso exclusivo a bienes raíces, arte y oportunidades fuera del mercado público.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CITA GRANDE (Tipografía) -->
+        <section class="py-32 bg-lux-black flex items-center justify-center px-6 border-y border-white/5">
+            <div class="max-w-4xl text-center fade-up">
+                <i class="fa-solid fa-quote-left text-2xl text-lux-gold mb-8 opacity-50"></i>
+                <p class="font-serif text-3xl md:text-5xl text-white leading-normal italic">
+                    "La verdadera elegancia no consiste en ser notado, sino en ser recordado. Nosotros construimos lo inolvidable."
+                </p>
+                <div class="h-px w-20 bg-lux-gold mx-auto mt-12 mb-4"></div>
+                <span class="text-xs font-sans uppercase tracking-widest text-gray-500">El Credo de Valour</span>
+            </div>
+        </section>
+
+        <!-- CONTACTO (Formulario Oscuro) -->
+        <section id="contacto" class="py-32 bg-lux-black relative">
+            <!-- Background detail -->
+            <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+                <i class="fa-solid fa-chess-king text-[20rem] text-white"></i>
+            </div>
+
+            <div class="container mx-auto px-8 relative z-10">
+                <div class="flex flex-col md:flex-row gap-20">
+                    <div class="md:w-1/3 fade-up">
+                        <span class="text-lux-gold text-xs uppercase tracking-[0.3em] mb-4 block">Contacto Privado</span>
+                        <h2 class="font-serif text-4xl text-white mb-8">Solicite una <br> Consulta.</h2>
+                        <p class="text-gray-500 font-light mb-12">
+                            Aceptamos un número limitado de nuevos clientes cada año para asegurar la máxima atención al detalle.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <span class="w-8 h-[1px] bg-lux-gold"></span>
+                                <span class="text-sm text-white tracking-widest font-light">+34 91 555 0000</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="w-8 h-[1px] bg-lux-gold"></span>
+                                <span class="text-sm text-white tracking-widest font-light">concierge@valour.com</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="w-8 h-[1px] bg-lux-gold"></span>
+                                <span class="text-sm text-white tracking-widest font-light">Madrid · London · Dubai</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:w-2/3 fade-up delay-100">
+                        <form onsubmit="event.preventDefault(); alert('Solicitud enviada. Un asesor le contactará.');" class="space-y-10">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                                <div class="relative group">
+                                    <input type="text" class="w-full bg-transparent border-b border-gray-700 py-4 text-white focus:outline-none focus:border-lux-gold transition duration-300 placeholder-transparent" placeholder="Nombre" id="nombre">
+                                    <label for="nombre" class="absolute left-0 top-4 text-gray-500 text-sm transition-all duration-300 pointer-events-none group-focus-within:-top-4 group-focus-within:text-xs group-focus-within:text-lux-gold">Nombre Completo</label>
+                                </div>
+                                <div class="relative group">
+                                    <input type="email" class="w-full bg-transparent border-b border-gray-700 py-4 text-white focus:outline-none focus:border-lux-gold transition duration-300 placeholder-transparent" placeholder="Email" id="email">
+                                    <label for="email" class="absolute left-0 top-4 text-gray-500 text-sm transition-all duration-300 pointer-events-none group-focus-within:-top-4 group-focus-within:text-xs group-focus-within:text-lux-gold">Correo Electrónico</label>
+                                </div>
+                            </div>
+                            <div class="relative group">
+                                <input type="text" class="w-full bg-transparent border-b border-gray-700 py-4 text-white focus:outline-none focus:border-lux-gold transition duration-300 placeholder-transparent" placeholder="Interés" id="interes">
+                                <label for="interes" class="absolute left-0 top-4 text-gray-500 text-sm transition-all duration-300 pointer-events-none group-focus-within:-top-4 group-focus-within:text-xs group-focus-within:text-lux-gold">Área de Interés</label>
+                            </div>
+                            <div class="relative group">
+                                <textarea rows="2" class="w-full bg-transparent border-b border-gray-700 py-4 text-white focus:outline-none focus:border-lux-gold transition duration-300 placeholder-transparent" placeholder="Mensaje" id="mensaje"></textarea>
+                                <label for="mensaje" class="absolute left-0 top-4 text-gray-500 text-sm transition-all duration-300 pointer-events-none group-focus-within:-top-4 group-focus-within:text-xs group-focus-within:text-lux-gold">Mensaje Privado</label>
+                            </div>
+                            
+                            <div class="pt-6">
+                                <button type="submit" class="btn-lux w-full md:w-auto">Enviar Solicitud</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER MINIMALISTA -->
+    <footer class="bg-lux-black py-16 border-t border-white/5">
+        <div class="container mx-auto px-8 flex flex-col items-center">
+            <a href="#" class="text-3xl font-serif text-white tracking-widest-xl uppercase mb-8">Valour</a>
+            
+            <div class="flex space-x-8 mb-10">
+                <a href="#" class="text-gray-500 hover:text-lux-gold transition text-xs uppercase tracking-widest">Aviso Legal</a>
+                <a href="#" class="text-gray-500 hover:text-lux-gold transition text-xs uppercase tracking-widest">Privacidad</a>
+                <a href="#" class="text-gray-500 hover:text-lux-gold transition text-xs uppercase tracking-widest">Prensa</a>
+            </div>
+            
+            <p class="text-gray-600 text-[10px] tracking-widest font-sans">
+                &copy; 2024 VALOUR HOLDINGS. RESERVADOS TODOS LOS DERECHOS.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-lux-black/95', 'backdrop-blur-md', 'shadow-lg');
+                nav.classList.remove('bg-lux-black/0', 'py-6');
+                nav.classList.add('py-4');
+            } else {
+                nav.classList.remove('bg-lux-black/95', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+                nav.classList.add('bg-lux-black/0', 'py-6');
+            }
+        });
+
+        // Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                // Timeout to allow display:block to apply before opacity transition
+                setTimeout(() => menu.classList.remove('opacity-0'), 10);
+            } else {
+                menu.classList.add('opacity-0');
+                setTimeout(() => menu.classList.add('hidden'), 500);
+            }
+        }
+
+        // Intersection Observer for Fade Up Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
